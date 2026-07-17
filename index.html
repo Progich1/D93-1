@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>D93 Detailing | Профессиональный уход за авто</title>
+    <!-- Убедись, что файл StyleSheet.css лежит рядом -->
+    <link rel="stylesheet" href="StyleSheet.css" />
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">D93 <span>DETAILING</span></div>
+        <nav>
+            <a href="#services">Услуги и прайсы</a>
+            <a href="#catalog">Каталог</a>
+            <a href="#gallery">Галерея</a>
+            <a href="#contacts">Контакты</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-logo-container">
+                <img src="images/f3961133-58d8-44be-a6d6-91ac24721be3.png"  alt="Логотип детейлинга" />
+            </div>
+            <h1>Верните Вашему авто<br><span>заводской блеск</span></h1>
+            <p>Наши возможности: детейлинг, СТО, магазин шин, магазин профессиональной автохимии</p>
+            <a href="#services" class="btn-main">Наши услуги</a>
+        </div>
+    </section>
+
+    <section id="services" class="services">
+        <h2 class="section-title">Наши услуги</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="icon">✨</div>
+                <h3>Детейлинг мойка</h3>
+                <p>Кузов и салон (до 5 этапов)</p>
+                <span class="price">От 1.500₽</span>
+            </div>
+            <div class="service-card">
+                <div class="icon">🛡️</div>
+                <h3>Оклейка авто</h3>
+                <p>Бронированр</p>
+                <span class="price">От 10.000₽</span>
+            </div>
+            <div class="service-card">
+                <div class="icon">🧼</div>
+                <h3>Полировка</h3>
+                <p>Идёт керамика в 2 слоя</p>
+                <span class="price">От 17.000₽</span>
+            </div>
+            <div class="service-card">
+                <div class="icon">🔦</div>
+                <h3>Тонировка</h3>
+                <p>Также и бронирование</p>
+                <span class="price">От 8.000₽</span>
+            </div>
+            <div class="service-card">
+                <div class="icon">🚗🎗️</div>
+                <h3>Химчистка</h3>
+                <p>Даже зоны риска</p>
+                <span class="price">От 55.000₽</span>
+            </div>
+            <div class="service-card">
+                <div class="icon">🛡️🚗</div>
+                <h3>Шумка</h3>
+                <p>Сделаем все чётко</p>
+                <span class="price">От 120.000₽</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="catalog" class="catalog-page">
+        <div class="catalog-header">
+            <div>
+                <h2 class="catalog-title">Составы для мойки</h2>
+                <p style="color: #888; margin-top: 5px;">Товаров: <span id="total-items">0</span></p>
+            </div>
+            <div style="display: flex; gap: 10px; align-items: center;">
+                <select id="sort-by">
+                    <option value="name">По наименованию</option>
+                    <option value="price-asc">По цене (возрастание)</option>
+                    <option value="price-desc">По цене (убывание)</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="layout">
+            <!-- ЛЕВАЯ КОЛОНКА: ФИЛЬТРЫ -->
+            <aside class="filters">
+                <div class="filter-group">
+                    <h4>Категории</h4>
+                    <ul>
+                        <!-- ВАЖНО: value должен совпадать с category в JS -->
+                        <li><label><input type="radio" name="cat-filter" value="all" checked> Все товары</label></li>
+                        <li><label><input type="radio" name="cat-filter" value="shampoo"> Шампуни для ручной мойки</label></li>
+                        <li><label><input type="radio" name="cat-filter" value="body-clean"> Составы для очистки кузова</label></li>
+                        <li><label><input type="radio" name="cat-filter" value="wheels"> Составы для чистки колёс</label></li>
+                        <li><label><input type="radio" name="cat-filter" value="interior"> Составы для салона авто</label></li>
+                        <li><label><input type="radio" name="cat-filter" value="glass"> Составы для стёкол</label></li>
+                    </ul>
+                </div>
+
+                <div class="filter-group">
+                    <h4>Бренды</h4>
+                    <ul>
+                        <!-- Убрал "Все", чтобы не ломать логику. Если ничего не выбрано — будут все бренды -->
+                        <li><label><input type="checkbox" class="brand-filter" value="Chemical Russian"> Chemical Russian</label></li>
+                        <li><label><input type="checkbox" class="brand-filter" value="Detail"> Detail</label></li>
+                        <li><label><input type="checkbox" class="brand-filter" value="Glitz"> Glitz</label></li>
+                        <li><label><input type="checkbox" class="brand-filter" value="Shine Systems"> Shine Systems</label></li>
+                        <li><label><input type="checkbox" class="brand-filter" value="Koch Chemie"> Koch Chemie</label></li>
+                        <li><label><input type="checkbox" class="brand-filter" value="BINDER"> BINDER</label></li>
+                    </ul>
+                </div>
+
+                <div class="filter-group">
+                    <h4>Цена до:</h4>
+                    <input type="range" id="price-range" min="0" max="20000" value="20000">
+                    <p style="font-size: 12px; color: #888; margin-top: 5px;">До <span id="price-val">20 000</span> ₽</p>
+                </div>
+            </aside>
+
+            <main class="products-content">
+                <!-- Сюда JS будет вставлять карточки товаров -->
+                <div class="products-grid" id="products-container"></div>
+            </main>
+        </div>
+    </section>
+
+    <section id="gallery" class="gallery">
+        <h2 class="section-title">Результаты работ</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item"><img src="images/fd8b4a18-b56c-4f07-81ba-ce5ecd0279f2.jpg" alt=""></div>
+            <div class="gallery-item"><img src="images/cec189af-9817-4043-a1a7-316f6d3c7519.jpg" alt=""></div>
+            <div class="gallery-item"><img src="images/cca03c62-c86c-489d-a890-c5a9ace8432d.jpg" alt=""></div>
+            <div class="gallery-item"><img src="images/a3e1bf87-4a3f-47a2-8c80-5b4e2f05b6ab.jpg" alt=""></div>
+            <div class="gallery-item"><img src="images/52bb06fd-e605-487d-ac94-8d153e2d0755.jpg" alt=""></div>
+        </div>
+    </section>
+
+    <!-- Модальное окно с формой Formspree -->
+    <div id="one-click-modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); z-index:9999; justify-content:center; align-items:center;">
+        <div style="background:#1e1e1e; padding:30px; border-radius:12px; color:#fff; width:90%; max-width:400px;">
+            <h3 style="margin-top:0; color:#e63946;">Купить в один клик</h3>
+            <p id="modal-product-name" style="color:#ccc; margin:15px 0;">Товар: ...</p>
+
+            <!-- Форма Formspree: обязательно замени ТВОЙ_FORM_ID на свой -->
+            <form action="process.php" frameborder="0"  width="650" method="POST" style="display:flex; flex-direction:column; gap:12px;">
+                <input type="hidden" name="product" id="oc-product">
+                <input type="text" name="name" id="oc-name" placeholder="Ваше имя" style="padding:12px; background:#333; color:#fff; border:1px solid #444; border-radius:6px; box-sizing:border-box;">
+                <input type="tel" name="phone" id="oc-phone" placeholder="+7 (___) ___-__-__" style="padding:12px; background:#333; color:#fff; border:1px solid #444; border-radius:6px; box-sizing:border-box;">
+
+                <!-- Галочка согласия (обязательно!) -->
+                <label style="color:#aaa; font-size:13px; display:flex; align-items:center; gap:8px; cursor:pointer;">
+                    <input type="checkbox" required style="accent-color:#e63946; width:auto;"> Согласен на обработку персональных данных
+                </label>
+
+                <button type="submit" style="background:#e63946; color:#fff; border:none; padding:14px; border-radius:6px; cursor:pointer; font-weight:700;">Заказать</button>
+                <button type="button" onclick="document.getElementById('one-click-modal').style.display='none'" style="color:#888; background:none; border:none; cursor:pointer;">Отмена</button>
+            </form>
+        </div>
+    </div>
+
+
+    <section id="contacts" class="contacts">
+        <div class="contacts-container">
+            <div class="contact-info">
+                <h2>Свяжитесь с нами</h2>
+                <p>📍г.Новороссийск, с.Цемдолина, ул.Фабричная 64а</p>
+                <p>📍г.Новороссийск, ул.Волгоградская 19а</p>
+                <p>📞 +7(938)480-20-75</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 D93 Detailing. Все права защищены.</p>
+    </footer>
+
+    <!-- Скрипт ТОЛЬКО здесь, перед закрывающим body -->
+    <script src="file.js"></script>
+</body>
+</html>
